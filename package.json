@@ -1,0 +1,27 @@
+{
+  "name": "df-script-mcp",
+  "version": "0.1.0",
+  "description": "Local stdio MCP server for df-script - a lightweight, zero-dependency, vectorized columnar DataFrame engine built for complex, chained data transformations in the browser across modern JavaScript and TypeScript environments.",
+  "type": "module",
+  "bin": {
+    "df-script-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "df-script": "^2.7.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT"
+}
