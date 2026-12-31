@@ -1,6 +1,6 @@
 {
   "name": "df-script-mcp",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Local stdio MCP server for df-script - a lightweight, zero-dependency, vectorized columnar DataFrame engine built for complex, chained data transformations in the browser across modern JavaScript and TypeScript environments.",
   "type": "module",
   "bin": {
@@ -8,12 +8,45 @@
   },
   "files": [
     "dist",
+    "docs.json",
+    "llms.txt",
+    "llms-full.txt",
     "README.md"
   ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "test": "node --experimental-strip-types _tests/resources/docs.test.ts && node --experimental-strip-types _tests/resources/llms.test.ts && node --experimental-strip-types _tests/resources/llmsFull.test.ts && node --experimental-strip-types _tests/tools/runQuery.test.ts && node --experimental-strip-types _tests/tools/searchDocs.test.ts"
   },
+  "keywords": [
+    "analytics",
+    "columnar",
+    "csv",
+    "data-analysis",
+    "data-science",
+    "dataframe",
+    "df-script",
+    "etl",
+    "groupby",
+    "javascript",
+    "json",
+    "lightweight",
+    "mcp",
+    "model-context-protocol",
+    "ndjson",
+    "pandas",
+    "pivot",
+    "polars",
+    "statistics",
+    "stdio",
+    "tabular-data",
+    "time-series",
+    "typescript",
+    "window-functions"
+  ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
     "df-script": "^2.7.0",

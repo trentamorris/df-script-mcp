@@ -19,9 +19,8 @@ Lightweight local `stdio` MCP server wrapper around [`df-script`](https://www.np
 
 ## Tools
 
-- **`inspect_data`**: load a local CSV/TSV/JSON/NDJSON file and return its shape, inferred schema, and sample rows.
-- **`run_query`**: run a `df-script` JS expression against a local file (`df`, `$df`, and `DataFrame` in scope) and return a capped preview or write the result to disk.
-- **`lookup_api`**: search `docs.json` by method name or keyword.
+- **`run_query`**: run a `df-script` JS expression against one or more local files (`files` map bound by key and as `dfs`, with `$df` and `DataFrame` in scope), returning a capped preview and optionally writing the result to `outputPath` (`.csv`, `.tsv`, `.psv`, `.json`, `.ndjson`, or `.jsonl`).
+- **`search_docs`**: search `docs.json` by method name or keyword.
 
 ## Setup
 
@@ -31,6 +30,21 @@ npm run build
 ```
 
 ## MCP Client Config
+
+### Using `npx` (recommended)
+
+```json
+{
+  "mcpServers": {
+    "df-script": {
+      "command": "npx",
+      "args": ["-y", "df-script-mcp"]
+    }
+  }
+}
+```
+
+### Local build
 
 ```json
 {
